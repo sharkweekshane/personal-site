@@ -17,4 +17,32 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			pubDate: z.coerce.date(),
+			updatedDate: z.coerce.date().optional(),
+			heroImage: z.optional(image()),
+			techStack: z.array(z.string()).optional(),
+			repoUrl: z.string().url().optional(),
+			liveUrl: z.string().url().optional(),
+		}),
+});
+
+const showcase = defineCollection({
+	loader: glob({ base: './src/content/showcase', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			pubDate: z.coerce.date(),
+			updatedDate: z.coerce.date().optional(),
+			heroImage: z.optional(image()),
+			link: z.string().url().optional(),
+		}),
+});
+
+export const collections = { blog, projects, showcase };
