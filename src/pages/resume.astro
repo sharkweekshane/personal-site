@@ -1,12 +1,124 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import Layout from '../layouts/PageLayout.astro';
 ---
 
 <Layout
 	title="Resume"
-	description="My professional resume"
-	pubDate={new Date('2024-05-01')}
+	description="Shane Simons — experience, education, and skills."
+	subtitle="A short version of where I've worked and what I work with."
 >
-	<h2>Experience</h2>
-	<p>Coming soon...</p>
+	<section class="resume-section">
+		<h2>Experience</h2>
+
+		<div class="entry">
+			<div class="entry-head">
+				<h3>Senior Data Scientist — Staples</h3>
+				<span class="when muted"><mark>[start]</mark> – Present</span>
+			</div>
+			<p class="role muted">Customer Analytics &amp; Personalization</p>
+			<ul>
+				<li>
+					Design and analyze experiments and quasi-experiments (A/B testing, difference-in-differences,
+					matching, uplift) across marketing, merchandising, and customer engagement.
+				</li>
+				<li>
+					Build personalization and targeting models — propensity, uplift, and ranking — and translate
+					their output into decisioning logic that improves engagement, conversion, and retention.
+				</li>
+				<li>
+					Develop omnichannel measurement and multi-touch attribution to assess the incremental impact
+					of email, paid media, promotions, loyalty, and in-store activity.
+				</li>
+				<li>
+					Productionize models and data products with versioning, validation, monitoring, and
+					retraining; act as a technical leader and reviewer for other data scientists.
+				</li>
+			</ul>
+		</div>
+
+		<div class="entry">
+			<div class="entry-head">
+				<h3><mark>[Previous role — title + company]</mark></h3>
+				<span class="when muted"><mark>[dates]</mark></span>
+			</div>
+			<ul>
+				<li><mark>[Key responsibility or accomplishment.]</mark></li>
+				<li><mark>[Another highlight.]</mark></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="resume-section">
+		<h2>Education</h2>
+		<div class="entry">
+			<div class="entry-head">
+				<h3>PhD, <mark>[field]</mark></h3>
+				<span class="when muted"><mark>[institution, year]</mark></span>
+			</div>
+			<p class="muted"><mark>[Dissertation topic or one-line summary.]</mark></p>
+		</div>
+		<div class="entry">
+			<div class="entry-head">
+				<h3><mark>[BS/BA, field]</mark></h3>
+				<span class="when muted"><mark>[institution, year]</mark></span>
+			</div>
+		</div>
+	</section>
+
+	<section class="resume-section">
+		<h2>Skills &amp; tools</h2>
+		<div class="tag-row">
+			<span class="tag">Python</span>
+			<span class="tag">SQL</span>
+			<span class="tag">A/B testing</span>
+			<span class="tag">Causal inference</span>
+			<span class="tag">Uplift modeling</span>
+			<span class="tag">Propensity / ranking models</span>
+			<span class="tag">Multi-touch attribution</span>
+			<span class="tag">Experiment design</span>
+			<span class="tag">Data visualization</span>
+			<span class="tag"><mark>[add your stack]</mark></span>
+		</div>
+	</section>
 </Layout>
+
+<style>
+	.resume-section {
+		margin-bottom: 2.5rem;
+	}
+	.resume-section h2 {
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.entry {
+		margin-bottom: 1.6rem;
+	}
+	.entry-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+	.entry-head h3 {
+		font-size: 1.2rem;
+		margin: 0;
+	}
+	.when {
+		font-size: 0.92rem;
+		white-space: nowrap;
+	}
+	.role {
+		margin: 0.1rem 0 0.6rem;
+	}
+	.entry ul {
+		margin: 0.4rem 0 0;
+	}
+	mark {
+		background: color-mix(in srgb, var(--accent) 18%, transparent);
+		color: var(--text);
+		padding: 0.05em 0.3em;
+		border-radius: 4px;
+		font-style: italic;
+	}
+</style>
